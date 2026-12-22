@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Telugu Text Fixer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@600;700;800&family=Noto+Serif+Telugu:wght@700;900&display=swap"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0a0a;
+        --surface: rgba(255, 255, 255, 0.03);
+        --surface-focus: rgba(255, 255, 255, 0.045);
+        --border: rgba(255, 255, 255, 0.12);
+        --text: #f5f2eb;
+        --muted: rgba(245, 242, 235, 0.45);
+        --crimson: #d91e2a;
+        --crimson-hover: #ef2330;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family:
+          "Inter",
+          "Noto Sans Telugu",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Layered Editorial Background */
+      .bg-spotlight {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          circle 520px at 50% 42%,
+          rgba(217, 30, 42, 0.14) 0%,
+          rgba(217, 30, 42, 0.04) 45%,
+          transparent 75%
+        );
+        animation: spotlight-breathe 7s ease-in-out infinite;
+        transition:
+          transform 0.6s ease,
+          opacity 0.6s ease;
+      }
+      @keyframes spotlight-breathe {
+        0%,
+        100% {
+          opacity: 0.85;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.06);
+        }
+      }
+      body.fixing-burst .bg-spotlight {
+        opacity: 1;
+        background: radial-gradient(
+          circle 600px at 50% 42%,
+          rgba(217, 30, 42, 0.3) 0%,
+          rgba(217, 30, 42, 0.09) 48%,
+          transparent 78%
+        );
+        transform: scale(1.1);
+      }
+
+      .bg-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 200px 200px;
+      }
+
+      /* Kinetic Outlined Telugu Script Curtain */
+      .bg-curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 6vh 0;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .marquee-row {
+        display: flex;
+        width: max-content;
+        white-space: nowrap;
+        will-change: transform;
+      }
+      .marquee-row span {
+        font-family: "Noto Serif Telugu", serif;
+        font-weight: 700;
+        font-size: clamp(72px, 13vw, 150px);
+        line-height: 1;
+        letter-spacing: 0.06em;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(245, 242, 235, 0.045);
+        transition: -webkit-text-stroke-color 0.45s ease;
+      }
+      .marquee-left {
+        animation: glide-left 62s linear infinite;
+      }
+      .marquee-right {
+        animation: glide-right 68s linear infinite;
+      }
+      .marquee-left-slow {
+        animation: glide-left 76s linear infinite;
+      }
+      @keyframes glide-left {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes glide-right {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+      body.fixing-burst .marquee-row span {
+        -webkit-text-stroke-color: rgba(217, 30, 42, 0.22);
+      }
+      body.fixing-burst .marquee-left {
+        animation-duration: 14s;
+      }
+      body.fixing-burst .marquee-right {
+        animation-duration: 15s;
+      }
+      body.fixing-burst .marquee-left-slow {
+        animation-duration: 16s;
+      }
+
+      /* Kakatiya Arch / Muggu Hairline Geometry Frame with Parallax */
+      .bg-arch {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+      }
+      .bg-arch svg {
+        width: min(92vw, 760px);
+        height: min(92vh, 760px);
+        opacity: 0.72;
+        transition: opacity 0.45s ease;
+      }
+      body.fixing-burst .bg-arch svg {
+        opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bg-spotlight,
+        .marquee-left,
+        .marquee-right,
+        .marquee-left-slow,
+        .mic-active,
+        .fade-in {
+          animation: none !important;
+        }
+        .bg-arch {
+          transform: none !important;
+        }
+      }
+
+      .wordmark {
+        font-family: "Noto Serif Telugu", "Noto Sans Telugu", serif;
+        color: var(--crimson);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+      }
+
+      .surface {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      textarea.surface:focus {
+        outline: none;
+        border-color: var(--crimson);
+        background: var(--surface-focus);
+      }
+
+      .tone-btn {
+        color: var(--muted);
+        transition:
+          background-color 0.16s ease,
+          color 0.16s ease;
+      }
+      .tone-btn:hover:not([aria-pressed="true"]) {
+        color: var(--text);
+      }
+      .tone-btn[aria-pressed="true"] {
+        background: var(--crimson);
+        color: #f5f2eb;
+      }
+
+      .mic-active {
+        background: var(--crimson) !important;
+        color: #f5f2eb !important;
+        border-color: var(--crimson) !important;
+        animation: crimson-pulse 1.25s ease-out infinite;
+      }
+      @keyframes crimson-pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(217, 30, 42, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 0 11px rgba(217, 30, 42, 0);
+        }
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(3px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        animation: fade-in 0.22s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body class="relative flex items-center justify-center px-5 py-10 sm:py-16">
+    <!-- Editorial Background Layers -->
+    <div class="bg-spotlight" aria-hidden="true"></div>
+    <div class="bg-curtain" aria-hidden="true">
+      <div class="marquee-row marquee-left">
+        <span>క ఖ గ ఘ ఙ · చ ఛ జ ఝ ఞ · &nbsp;</span>
+        <span>క ఖ గ ఘ ఙ · చ ఛ జ ఝ ఞ · &nbsp;</span>
+      </div>
+      <div class="marquee-row marquee-right">
+        <span>ట ఠ డ ఢ ణ · త థ ద ధ న · &nbsp;</span>
+        <span>ట ఠ డ ఢ ణ · త థ ద ధ న · &nbsp;</span>
+      </div>
+      <div class="marquee-row marquee-left-slow">
+        <span>ప ఫ బ భ మ · య ర ల వ శ · &nbsp;</span>
+        <span>ప ఫ బ భ మ · య ర ల వ శ · &nbsp;</span>
+      </div>
+    </div>
+    <div class="bg-arch" id="bgArch" aria-hidden="true">
+      <svg viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer Kakatiya-inspired hairline arch -->
+        <path
+          d="M110 540 V250 Q110 95 300 45 Q490 95 490 250 V540"
+          stroke="rgba(245,242,235,0.06)"
+          stroke-width="0.6"
+        />
+        <path
+          d="M132 540 V258 Q132 118 300 72 Q468 118 468 258 V540"
+          stroke="rgba(217,30,42,0.12)"
+          stroke-width="0.5"
+        />
+        <!-- Stepped temple corner accents -->
+        <path
+          d="M90 540 H510"
+          stroke="rgba(245,242,235,0.05)"
+          stroke-width="0.5"
+        />
+        <path
+          d="M170 95 H430"
+          stroke="rgba(245,242,235,0.04)"
+          stroke-width="0.5"
+          stroke-dasharray="3 6"
+        />
+        <!-- Muggu / Kolam central symmetry diamonds -->
+        <polygon
+          points="300,140 460,300 300,460 140,300"
+          stroke="rgba(245,242,235,0.045)"
+          stroke-width="0.5"
+        />
+        <polygon
+          points="300,185 415,300 300,415 185,300"
+          stroke="rgba(217,30,42,0.10)"
+          stroke-width="0.5"
+        />
+        <circle
+          cx="300"
+          cy="300"
+          r="190"
+          stroke="rgba(245,242,235,0.035)"
+          stroke-width="0.5"
+        />
+        <!-- Vertical & horizontal axis hairlines -->
+        <line
+          x1="300"
+          y1="28"
+          x2="300"
+          y2="572"
+          stroke="rgba(245,242,235,0.03)"
+          stroke-width="0.5"
+        />
+        <line
+          x1="60"
+          y1="300"
+          x2="540"
+          y2="300"
+          stroke="rgba(245,242,235,0.03)"
+          stroke-width="0.5"
+        />
+        <!-- Finial dot -->
+        <circle cx="300" cy="45" r="2.5" fill="rgba(217,30,42,0.35)" />
+      </svg>
+    </div>
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <main class="relative z-10 w-full max-w-[460px] space-y-6">
+      <!-- Minimalist Editorial Header -->
+      <header class="text-center select-none pb-1">
+        <h1 class="wordmark text-[3.75rem] sm:text-[4.5rem] font-black">
+          తెలుగు
+        </h1>
+        <p
+          class="mt-2 text-[11px] font-semibold uppercase tracking-[0.38em] text-[#f5f2eb]/70"
+        >
+          Text Fixer
+        </p>
+      </header>
+
+      <!-- Core Tool -->
+      <div class="space-y-3.5">
+        <!-- 1. Input Textarea + Integrated Circular Mic Button -->
+        <div class="relative">
+          <textarea
+            id="inputText"
+            rows="4"
+            spellcheck="false"
+            autocorrect="off"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-label="Telugu or Tenglish input"
+            placeholder="Type or speak Telugu / Tenglish..."
+            class="surface w-full rounded-[6px] p-4 pr-14 pb-12 text-[15px] leading-relaxed text-[#f5f2eb] placeholder:text-[#f5f2eb]/35 resize-none transition-colors"
+          ></textarea>
+
+          <button
+            id="micBtn"
+            type="button"
+            aria-label="Speak in Telugu"
+            aria-pressed="false"
+            class="absolute right-3 bottom-3 w-9 h-9 rounded-full flex items-center justify-center border border-white/15 bg-[#0a0a0a]/80 text-[#f5f2eb]/60 hover:text-[#f5f2eb] hover:border-[#d91e2a]/70 transition cursor-pointer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="9" y="3" width="6" height="11" rx="3" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 2. Segmented Tone Toggle -->
+        <div
+          role="group"
+          aria-label="Tone"
+          class="surface rounded-[6px] p-1 grid grid-cols-3 gap-1"
+        >
+          <button
+            type="button"
+            data-tone="casual"
+            aria-pressed="true"
+            class="tone-btn rounded-[4px] py-2 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer"
+          >
+            Casual
+          </button>
+          <button
+            type="button"
+            data-tone="respectful"
+            aria-pressed="false"
+            class="tone-btn rounded-[4px] py-2 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer"
+          >
+            Respectful
+          </button>
+          <button
+            type="button"
+            data-tone="short"
+            aria-pressed="false"
+            class="tone-btn rounded-[4px] py-2 text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer"
+          >
+            Short
+          </button>
+        </div>
+
+        <!-- 3. Primary Crimson Fix Button -->
+        <button
+          id="fixBtn"
+          type="button"
+          class="w-full py-3 rounded-[6px] bg-[#d91e2a] hover:bg-[#ef2330] active:scale-[0.99] text-[#f5f2eb] text-xs font-bold uppercase tracking-[0.2em] transition cursor-pointer"
+        >
+          Fix
+        </button>
+
+        <!-- 4. Output Box + Copy Button -->
+        <div class="surface rounded-[6px] p-4 space-y-3">
+          <div
+            id="outputText"
+            aria-live="polite"
+            class="min-h-[72px] text-[15px] leading-relaxed text-[#f5f2eb]/35 whitespace-pre-wrap break-words"
+          ></div>
+          <div class="flex justify-end pt-1 border-t border-white/[0.06]">
+            <button
+              id="copyBtn"
+              type="button"
+              disabled
+              class="px-3.5 py-1.5 rounded-[4px] border border-white/15 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#f5f2eb] hover:border-[#d91e2a] hover:text-[#d91e2a] disabled:opacity-30 disabled:hover:border-white/15 disabled:hover:text-[#f5f2eb] disabled:cursor-not-allowed transition cursor-pointer"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // =========================================================================
+      // 1. TELUGU SCRIPT (U+0C00–U+0C7F) -> NATURAL TENGLISH TRANSLITERATOR
+      // =========================================================================
+      const CONS = {
+        క: "k",
+        ఖ: "kh",
+        గ: "g",
+        ఘ: "gh",
+        ఙ: "ng",
+        చ: "ch",
+        ఛ: "chh",
+        జ: "j",
+        ఝ: "jh",
+        ఞ: "ny",
+        ట: "t",
+        ఠ: "th",
+        డ: "d",
+        ఢ: "dh",
+        ణ: "n",
+        త: "t",
+        థ: "th",
+        ద: "d",
+        ధ: "dh",
+        న: "n",
+        ప: "p",
+        ఫ: "ph",
+        బ: "b",
+        భ: "bh",
+        మ: "m",
+        య: "y",
+        ర: "r",
+        ఱ: "r",
+        ల: "l",
+        ళ: "l",
+        వ: "v",
+        శ: "sh",
+        ష: "sh",
+        స: "s",
+        హ: "h",
+        ఴ: "zh",
+      };
+
+      const VOWELS = {
+        అ: "a",
+        ఆ: "aa",
+        ఇ: "i",
+        ఈ: "ee",
+        ఉ: "u",
+        ఊ: "oo",
+        ఋ: "ru",
+        ౠ: "roo",
+        ఎ: "e",
+        ఏ: "e",
+        ఐ: "ai",
+        ఒ: "o",
+        ఓ: "o",
+        ఔ: "au",
+      };
+
+      const MATRAS = {
+        "ా": "a",
+        "ి": "i",
+        "ీ": "ee",
+        "ు": "u",
+        "ూ": "oo",
+        "ృ": "ru",
+        "ౄ": "roo",
+        "ె": "e",
+        "ే": "e",
+        "ై": "ai",
+        "ొ": "o",
+        "ో": "o",
+        "ౌ": "au",
+        "్": "",
+      };
+
+      const NASAL_N_NEXT = new Set([
+        "క",
+        "ఖ",
+        "గ",
+        "ఘ",
+        "ఙ",
+        "చ",
+        "ఛ",
+        "జ",
+        "ఝ",
+        "ఞ",
+        "ట",
+        "ఠ",
+        "డ",
+        "ఢ",
+        "ణ",
+        "త",
+        "థ",
+        "ద",
+        "ధ",
+        "న",
+      ]);
+
+      const isTe = (ch) => ch >= "\u0C00" && ch <= "\u0C7F";
+
+      function transliterateWord(word) {
+        const chars = [...word.replace(/[\u200C\u200D]/g, "")];
+        let out = "";
+        for (let i = 0; i < chars.length; i++) {
+          const c = chars[i];
+          const next = chars[i + 1] || "";
+
+          if (c in CONS) {
+            out += CONS[c];
+            if (next === "్") {
+              i++; // Halant / ottu conjunct: suppress inherent vowel
+            } else if (next in MATRAS) {
+              out += MATRAS[next];
+              i++;
+            } else {
+              const atEnd = !next || !isTe(next);
+              const dropSchwa =
+                atEnd &&
+                chars.length > 1 &&
+                (c === "య" || c === "ర" || c === "ల" || c === "న" || c === "మ");
+              if (!dropSchwa) out += "a";
+            }
+          } else if (c in VOWELS) {
+            out += VOWELS[c];
+          } else if (c === "ం") {
+            out += NASAL_N_NEXT.has(next) ? "n" : "m";
+          } else if (c === "ః") {
+            out += "h";
+          } else if (c === "ఁ") {
+            out += "n";
+          } else if (c in MATRAS) {
+            out += MATRAS[c];
+          } else {
+            out += c;
+          }
+        }
+        return out
+          .replace(/aaa+/g, "aa")
+          .replace(/eee+/g, "ee")
+          .replace(/ooo+/g, "oo");
+      }
+
+      const transliterate = (text) =>
+        text.replace(/[\u0C00-\u0C7F]+/g, (m) => transliterateWord(m));
+
+      // =========================================================================
+      // 2. TENGLISH DICTIONARY (250+ canonical words & variants)
+      // =========================================================================
+      const DICT = {
+        em: ["eam", "ym", "emi", "emm", "yem"],
+        ekkadiki: ["ekadiki", "ekkadki", "ekadki", "yekkadiki", "ekkdiki"],
+        ekkada: ["ekada", "ekda", "yekkada", "ekadda", "ekkd"],
+        evaru: ["evar", "evru", "yevaru", "evaruu"],
+        evariki: ["evarki", "evarik"],
+        enduku: ["enduk", "endhuku", "yenduku", "endku", "nduku"],
+        ela: ["yela", "elaa", "yelaga"],
+        eppudu: ["epudu", "epdu", "yeppudu", "eppdu", "eapudu", "eappudu"],
+        enti: ["yenti", "ent", "entii", "nti"],
+        entha: ["enta", "yentha", "enth"],
+        ey: ["yeh"],
+        nuvvu: ["nuvu", "nvu", "nuvv", "nuv"],
+        meeru: ["miru", "meer"],
+        nenu: ["nen", "neenu", "nnu"],
+        memu: ["mem", "meemu"],
+        manam: ["manamu", "mnam"],
+        vaadu: ["vadu", "vad", "vaad"],
+        vaaru: ["varu", "vaar"],
+        athanu: ["atanu", "athnu", "atnu"],
+        aame: ["ame", "aamey"],
+        adi: ["adhi", "ad"],
+        idi: ["idhi", "id"],
+        avi: ["avii"],
+        ivi: ["ivii"],
+        naaku: ["naku", "nak", "naak"],
+        neeku: ["neku", "nek", "neek"],
+        meeku: ["meku", "meek"],
+        naa: ["na"],
+        nee: ["ni"],
+        mee: ["mi"],
+        maaku: ["maku", "maak"],
+        manaku: ["manku", "manak"],
+        tanu: ["thanu"],
+        tanaki: ["thanaki", "tanki"],
+
+        chestunnavu: [
+          "chestunavu",
+          "chestunav",
+          "chestunna",
+          "chesthunavu",
+          "chesthunnav",
+          "chestunnav",
+          "cheshtunavu",
+          "chestunaru",
+          "chestunnaru",
+          "chesthunnaru",
+        ],
+        chestunnanu: ["chestunanu", "chesthunanu", "chesthunnanu", "chestunna"],
+        chestavu: ["chesthavu", "chestav", "chesthaavu"],
+        chestanu: ["chesthanu", "chesta", "chestha"],
+        chesa: ["chesaa"],
+        veltunnavu: [
+          "veltunavu",
+          "veltunav",
+          "velthunav",
+          "velthunavu",
+          "veltunnaru",
+          "velthunnaru",
+          "veltunna",
+          "velthunna",
+        ],
+        veltunnanu: ["veltunanu", "velthunanu", "velthunnanu", "veltunna"],
+        veltavu: ["velthavu", "veltav", "velthaavu"],
+        veltanu: ["velthanu", "velta", "veltha"],
+        vella: ["vellaa"],
+        tintunnavu: [
+          "tintunavu",
+          "thintunav",
+          "thintunavu",
+          "tintunav",
+          "thintunnaru",
+          "tintunnaru",
+          "tintunna",
+        ],
+        tintunnanu: ["tintunanu", "thintunanu", "thintunnanu"],
+        tintavu: ["thintavu", "tintav", "thintav", "thintaavu"],
+        tintanu: ["thintanu", "tinta", "thintha"],
+        tinna: ["thinna", "tinnaa"],
+        vastunnavu: [
+          "vastunavu",
+          "vasthunav",
+          "vasthunavu",
+          "vastunav",
+          "vasthunnaru",
+          "vastunnaru",
+          "vastunna",
+        ],
+        vastunnanu: ["vastunanu", "vasthunanu", "vasthunnanu"],
+        vastavu: ["vasthavu", "vastav", "vasthav", "vasthaavu"],
+        vastanu: ["vasthanu", "vasta", "vastha"],
+        vacha: ["vaccha", "ocha", "occha"],
+        matladutunnavu: [
+          "matladutunavu",
+          "matladtunav",
+          "matladthunav",
+          "matladutunnaru",
+          "matladtunna",
+        ],
+        matladutavu: ["matladthavu", "matladtav"],
+        matladava: ["matladaava", "matladara"],
+        matladanu: ["matlada", "matlaada"],
+        chustunnavu: [
+          "chustunavu",
+          "chustunav",
+          "chusthunav",
+          "chustunnaru",
+          "chustunna",
+        ],
+        chustavu: ["chusthavu", "chustav", "choostavu"],
+        chaduvutunnavu: [
+          "chaduvutunavu",
+          "chaduvtunav",
+          "chaduvutunnaru",
+          "chaduvtunna",
+        ],
+        unnavu: ["unaru", "unav", "unnav", "unnvu", "unnaru", "unnaavu"],
+        unnanu: ["unna", "unanu", "unnau"],
+        untavu: ["unthavu", "untav", "untaavu"],
+        untaru: ["untharu", "untaaru"],
+        undi: ["undhi", "und"],
+        undali: ["undaali", "undli"],
+        undu: ["undhu"],
+        ayyinda: ["aindha", "ainda", "ayinda", "ayindha", "ayyindha", "aindaa"],
+        ayindi: ["aindhi", "ayindhi"],
+        ayipoyindi: [
+          "aipoyindi",
+          "aipoyindhi",
+          "ayipoyindhi",
+          "aypoindi",
+          "aipoindi",
+        ],
+        tinnava: ["thinava", "thinnava", "tinava", "tinnara", "thinnara"],
+        tinnanu: ["tinaa"],
+        tinu: ["thinu", "tinandi", "thinandi"],
+        tindam: ["thindam", "tindaam"],
+        tagu: ["thagu", "tagandi", "thagandi"],
+        taganu: ["thaganu", "taga"],
+        vachava: ["occhava", "ochava", "vacchava", "vachara", "ochara"],
+        vachanu: ["vaccha", "ochha"],
+        vachesa: ["ochesa", "vacchesa", "vachesanu", "ochesanu"],
+        vachesava: ["ochesava", "vacchesava"],
+        vellava: ["velava", "vellara", "velara"],
+        vellu: ["velu", "vellandi", "velandi"],
+        veldam: ["veldaam", "veldham", "podam", "podham"],
+        chesava: ["chesaava", "chesara", "chesra"],
+        chesanu: ["chesaa"],
+        cheppu: ["chepu", "chepp", "cheppandi", "chepandi"],
+        cheppava: ["chepava", "cheppara", "chepara"],
+        cheptavu: ["chepthavu", "cheptav"],
+        cheptunnavu: ["cheptunavu", "chepthunavu", "cheptunav", "cheptunnaru"],
+        cheppanu: ["cheppa", "cheppaa"],
+        cheptanu: ["cheptha", "chepta", "chepthanu"],
+        chudu: ["choodu", "chudandi", "choodandi"],
+        chusanu: ["chusa", "chusaa"],
+        chusava: ["chusavaa", "chusara"],
+        vinu: ["vinandi"],
+        vinnanu: ["vinna", "vinnaa"],
+        vinnava: ["vinava", "vinnara"],
+        ra: ["raa", "randi"],
+        po: ["poo", "pondi"],
+        poyanu: ["poya", "poyaa"],
+        ivvu: ["ivu", "ivvandi", "ivandi"],
+        istavu: ["isthavu", "istav"],
+        istunnavu: ["istunavu", "isthunavu", "istunav", "istunnaru"],
+        ichava: ["ichhava", "ichara", "ichhava"],
+        ichanu: ["ichha", "icha", "ichhanu"],
+        adugutavu: ["aduguthavu", "adugutav"],
+        adugutunnavu: [
+          "adugutunavu",
+          "aduguthunavu",
+          "adugutunav",
+          "adugutunnaru",
+        ],
+        adigava: ["adigaa", "adigara", "adgava"],
+        teesko: ["tisko", "tesko", "theesko", "teeskondi", "tiskondi"],
+        paduko: ["padko", "padukondi", "padkondi"],
+        padukuntavu: [
+          "padukuntav",
+          "padkuntavu",
+          "padukuntunnavu_invalid",
+          "padukuntaru",
+        ],
+        padukuntunnavu: [
+          "padukuntunavu",
+          "padukuntunav",
+          "padkuntunnavu",
+          "padukuntunnaru",
+        ],
+        padukunnava: ["padkunava", "padukonava", "padukunnara", "padkunnava"],
+        padukunnanu: ["padkunanu", "padukunanu", "padukunnau"],
+        padukovali: ["padkovaali", "padukovaali", "padkovali"],
+        padukovalisina: ["padkovalisina", "padukovaalisina"],
+        levu: ["le", "lev"],
+        ledu: ["ledhu", "ldu", "leduu"],
+        leru: ["leruu"],
+        kaadu: ["kadu", "kaadhu", "kadhu"],
+        avunu: ["avnu", "avun", "avunuu", "avn"],
+        sare: ["sarey", "sre", "saree"],
+        bagunnava: [
+          "baagunnava",
+          "bagunava",
+          "baagunava",
+          "bagunnara",
+          "baagunnara",
+          "bagunnav",
+        ],
+        bagunnanu: ["baagunna", "baguna", "bagunna", "baagunnanu", "bagunanu"],
+        bagundi: ["baagundi", "bagundhi", "baagundhi"],
+        baga: ["baaga", "bga"],
+        kavali: ["kavalani", "kaavali", "kavli"],
+        kavala: ["kaavala", "kaval"],
+        vaddu: ["vaddhu", "vadhu"],
+        telusa: ["thelusa", "telsa", "telusaa"],
+        telusu: ["thelusu", "telsu"],
+        teliyadu: ["telidhu", "telidu", "thelidu", "theliyadu"],
+        aagu: ["agu", "aagandi", "agandi"],
+        koorcho: ["kurcho", "koorchondi", "kurchondi"],
+        piluvu: ["pillavu", "piluvandi"],
+        kaluddam: ["kaludam", "kalisam", "kaludhaam"],
+        rayi: ["raayi", "rayandi"],
+        nerchuko: ["nerchko", "nerchukondi"],
+        marchipoya: ["marchipoyanu", "marchpoya"],
+        gurtunda: ["gurthunda", "gurthundha"],
+        ardham: ["ardam", "ardhm"],
+        ardhamainda: ["ardamainda", "ardhamaindha", "ardamaindha"],
+        anukuntunna: ["anukuntuna", "anukuntunnanu"],
+        istam: ["ishtam", "istm"],
+        kotta: ["kotha", "kothaa"],
+        pata: ["paatha", "patha"],
+
+        bhojanam: ["bojanam", "bojnam", "bhojanm", "bhojnam"],
+        tiffin: ["tifin", "tiffen", "tifn"],
+        annam: ["anam", "annm"],
+        koora: ["kura", "koor"],
+        neellu: ["nilu", "neelu", "neell"],
+        paalu: ["palu"],
+        coffee: ["kofi", "cofee"],
+        tea: ["chai"],
+        illu: ["ilu", "ill"],
+        intiki: ["inti", "intki", "intik"],
+        intlo: ["intloo", "intla"],
+        office: ["ofc", "ofice", "offc"],
+        college: ["clg", "colg", "colleg"],
+        school: ["skl", "schl"],
+        roju: ["roj", "rooju"],
+        repu: ["reppu", "rep"],
+        ninna: ["nina", "ninnaa"],
+        eeroju: ["eroju", "eeroj", "erju", "ivala", "ivaala"],
+        podduna: ["poduna", "poddunna", "podunna"],
+        madhyahnam: ["madhyanam", "madyanam"],
+        sayantram: ["sayntram", "sayanthram"],
+        ratri: ["raatri", "rathri"],
+        dabbu: ["dabu", "dabbulu"],
+        pani: ["pan", "paani"],
+        peru: ["per", "peeru"],
+        friends: ["frnds", "frds", "snehitulu"],
+        cinema: ["cinma", "movie"],
+        pelli: ["peli"],
+        ooru: ["uru", "oor"],
+        gudi: ["gudii"],
+        pustakam: ["pusthakam"],
+        prayanam: ["prayaanam"],
+        bandi: ["bndi"],
+        bus: ["buss"],
+        train: ["tren"],
+        rasta: ["dhaar", "daari"],
+        chala: ["chaala", "chla", "chaalaa"],
+        koddiga: ["kodiga", "kodhiga", "koddhiga"],
+        manchidi: ["manchidhi", "manchi"],
+        cheddadi: ["chedadi", "cheddadhi"],
+        pedda: ["peddha"],
+        chinna: ["china"],
+        tvaraga: ["twaraga", "thvaraga", "twarga"],
+        mellaga: ["melaga"],
+        malli: ["mali", "mallii"],
+        nijam: ["nijamga", "nijmga"],
+        avasaram: ["avasram"],
+        chalu: ["chaalu"],
+        inka: ["inkaa", "nka"],
+        okate: ["okati", "okte"],
+        antha: ["anta", "anthaa"],
+        konchem: ["koncham", "knchm"],
+        ekkuva: ["ekuva", "ekuvva"],
+        takkuva: ["takuva", "thakkuva"],
+
+        namaskaram: ["namaste", "namaskarm", "namasthey"],
+        dhanyavadalu: ["thnx", "tnx", "dhanyavadamulu"],
+        kshaminchandi: ["kshaminchu", "sorry"],
+        shubhodayam: ["goodmorning", "gm"],
+        shubharatri: ["goodnight", "gn"],
+        anna: ["ana", "annaa"],
+        akka: ["aka", "akkaa"],
+        amma: ["ama", "ammaa"],
+        nanna: ["nana", "nannaa"],
+        tammudu: ["thammudu", "tamudu"],
+        chelli: ["cheli"],
+        ammamma: ["ammama"],
+        thatha: ["tata", "thaatha"],
+        babu: ["baabu"],
+        mama: ["maama", "mma"],
+        bava: ["baava"],
+        andi: ["andee"],
+        garu: ["gaaru"],
+        bro: ["br", "broo"],
+        kuda: ["kooda", "kudaa", "kda"],
+        gurinchi: ["gurunchi", "gurinch"],
+        kosam: ["koosam", "ksm"],
+        tarvata: ["taruvata", "tharvata", "tarvatha", "tharvatha"],
+        mundu: ["mundhu", "mndu"],
+        appudu: ["apudu", "apdu", "appdu"],
+        ippudu: ["ipudu", "ipdu", "ippdu"],
+        akkada: ["akada", "akda"],
+        ikkada: ["ikada", "ikda"],
+        ala: ["alaa"],
+        ila: ["ilaa"],
+        mari: ["mri"],
+        kani: ["kaani", "kni"],
+        leda: ["ledha", "lda"],
+        endukante: ["endhukante", "endukte"],
+        ayite: ["aithe", "aite", "ayithe"],
+        ani: ["anii"],
+        nunchi: ["nundi", "nunch"],
+        valla: ["valana", "vla"],
+        lo: ["loo"],
+        tho: ["to"],
+
+        santhosham: ["santosham", "santoshm"],
+        badha: ["baadha"],
+        kopam: ["koopam"],
+        bhayam: ["bayam"],
+        santoshamga: ["santhoshamga"],
+        alasata: ["alasipoya"],
+        nidra: ["nidhra"],
+        aakali: ["akali"],
+        daham: ["daaham"],
+        jwaram: ["jvaram"],
+        noppi: ["nopp"],
+        bagane: ["baagane"],
+        parledu: ["parledhu", "parvaledu", "parvaledhu"],
+        aithe: ["aythe"],
+      };
+
+      const VARIANT_MAP = Object.create(null);
+      Object.keys(DICT).forEach((canon) => {
+        VARIANT_MAP[canon] = canon;
+        DICT[canon].forEach((v) => (VARIANT_MAP[v.toLowerCase()] = canon));
+      });
+
+      const RESPECTFUL = {
+        nuvvu: "meeru",
+        chestunnavu: "chestunnaru",
+        chestavu: "chestaru",
+        veltunnavu: "veltunnaru",
+        veltavu: "veltaru",
+        tintunnavu: "tintunnaru",
+        tintavu: "tintaru",
+        vastunnavu: "vastunnaru",
+        vastavu: "vastaru",
+        matladutunnavu: "matladutunnaru",
+        matladutavu: "matladutaru",
+        matladava: "matladara",
+        chustunnavu: "chustunnaru",
+        chustavu: "chustaru",
+        chaduvutunnavu: "chaduvutunnaru",
+        istunnavu: "istunnaru",
+        istavu: "istaru",
+        ichava: "ichara",
+        adugutunnavu: "adugutunnaru",
+        adugutavu: "adugutaru",
+        adigava: "adigara",
+        cheptunnavu: "cheptunnaru",
+        cheptavu: "cheptaru",
+        padukuntunnavu: "padukuntunnaru",
+        padukuntavu: "padukuntaru",
+        padukunnava: "padukunnara",
+        unnavu: "unnaru",
+        untavu: "untaru",
+        bagunnava: "bagunnara",
+        tinnava: "tinnara",
+        vachava: "vachara",
+        vellava: "vellara",
+        chesava: "chesara",
+        cheppava: "cheppara",
+        chusava: "chusara",
+        vinnava: "vinnara",
+        cheppu: "cheppandi",
+        ra: "randi",
+        po: "pondi",
+        vellu: "vellandi",
+        tinu: "tinandi",
+        tagu: "tagandi",
+        ivvu: "ivvandi",
+        teesko: "teeskondi",
+        paduko: "padukondi",
+        koorcho: "koorchondi",
+        aagu: "aagandi",
+        chudu: "chudandi",
+        vinu: "vinandi",
+        rayi: "rayandi",
+        nerchuko: "nerchukondi",
+        mama: "garu",
+        bro: "andi",
+      };
+
+      const SHORT = {
+        nuvvu: "nuv",
+        nenu: "nen",
+        meeru: "miru",
+        chestunnavu: "chestunnav",
+        chestavu: "chestav",
+        veltunnavu: "veltunnav",
+        veltavu: "veltav",
+        tintunnavu: "tintunnav",
+        tintavu: "tintav",
+        vastunnavu: "vastunnav",
+        vastavu: "vastav",
+        matladutunnavu: "matladtunnav",
+        matladutavu: "matladtav",
+        chustunnavu: "chustunnav",
+        chustavu: "chustav",
+        chaduvutunnavu: "chaduvtunnav",
+        istunnavu: "istunnav",
+        istavu: "istav",
+        adugutunnavu: "adugutunnav",
+        adugutavu: "adugutav",
+        cheptunnavu: "cheptunnav",
+        cheptavu: "cheptav",
+        padukuntunnavu: "padukuntunnav",
+        padukuntavu: "padukuntav",
+        unnavu: "unnav",
+        untavu: "untav",
+        bagunnava: "bagunnav",
+        bagunnanu: "bagunna",
+        ekkadiki: "ekkadki",
+        ekkada: "ekada",
+        eppudu: "epudu",
+        enduku: "enduk",
+        ayyinda: "aindha",
+        avunu: "avnu",
+        koddiga: "kodiga",
+        teliyadu: "telidu",
+        cheppu: "chep",
+        tarvata: "tarvta",
+        nunchi: "nundi",
+        office: "ofc",
+        college: "clg",
+        friends: "frnds",
+        dhanyavadalu: "tnx",
+        namaskaram: "namaste",
+      };
+
+      const QUESTION_WORDS = new Set([
+        "em",
+        "eam",
+        "ela",
+        "ekkada",
+        "ekkadiki",
+        "ekkadki",
+        "epudu",
+        "eppudu",
+        "eapudu",
+        "enduku",
+        "enduk",
+        "evaru",
+        "enta",
+        "entha",
+        "enti",
+        "ayyinda",
+        "aindha",
+        "tinnava",
+        "tinnara",
+        "tintavu",
+        "tintaru",
+        "tintav",
+        "vachava",
+        "vachara",
+        "vastavu",
+        "vastaru",
+        "vastav",
+        "cheppava",
+        "cheppara",
+        "cheptavu",
+        "cheptaru",
+        "cheptav",
+        "vellava",
+        "vellara",
+        "veltavu",
+        "veltaru",
+        "veltav",
+        "chesava",
+        "chesara",
+        "chestavu",
+        "chestaru",
+        "chestav",
+        "chusava",
+        "chusara",
+        "chustavu",
+        "chustaru",
+        "chustav",
+        "ichava",
+        "ichara",
+        "istavu",
+        "istaru",
+        "istav",
+        "adigava",
+        "adigara",
+        "adugutavu",
+        "adugutaru",
+        "adugutav",
+        "matladava",
+        "matladara",
+        "matladutavu",
+        "matladutaru",
+        "matladtav",
+        "padukuntavu",
+        "padukuntaru",
+        "padukuntav",
+        "padukunnava",
+        "padukunnara",
+        "padukuntunnavu",
+        "padukuntunnaru",
+        "padukuntunnav",
+        "bagunnava",
+        "bagunnara",
+        "bagunnav",
+        "telusa",
+        "kavala",
+        "gurtunda",
+        "ardhamainda",
+        "unnavu",
+        "unnaru",
+        "unnav",
+        "untavu",
+        "untaru",
+        "untav",
+        "chestunnavu",
+        "chestunnaru",
+        "chestunnav",
+        "veltunnavu",
+        "veltunnaru",
+        "veltunnav",
+        "vastunnavu",
+        "vastunnaru",
+        "vastunnav",
+        "tintunnavu",
+        "tintunnaru",
+        "tintunnav",
+      ]);
+
+      function levenshtein(a, b) {
+        const m = a.length,
+          n = b.length;
+        if (Math.abs(m - n) > 2) return 99;
+        const dp = Array.from({ length: m + 1 }, () =>
+          new Array(n + 1).fill(0),
+        );
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(
+              dp[i - 1][j] + 1,
+              dp[i][j - 1] + 1,
+              dp[i - 1][j - 1] + cost,
+            );
+          }
+        }
+        return dp[m][n];
+      }
+
+      function getTenseClass(w) {
+        if (/(tavu|taru|tav|tanu|thavu|tharu|thanu)$/.test(w)) return "future";
+        if (/(tunnavu|tunnaru|tunnav|tunnanu|tunavu|thunavu|thunnaru)$/.test(w))
+          return "present";
+        if (
+          /(nnava|nnara|sava|sara|chava|chara|llava|llara|gava|gara|dava|dara|nava|nara|ava|ara)$/.test(
+            w,
+          )
+        )
+          return "past";
+        return "other";
+      }
+
+      function lookupCanonical(word) {
+        const lower = word.toLowerCase();
+        if (lower in VARIANT_MAP) return VARIANT_MAP[lower];
+        if (lower.length >= 4) {
+          const srcTense = getTenseClass(lower);
+          let best = null;
+          let bestDist = lower.length >= 7 ? 2 : 1;
+          for (const key in VARIANT_MAP) {
+            if (key[0] !== lower[0]) continue;
+            if (Math.abs(key.length - lower.length) > bestDist) continue;
+            const keyTense = getTenseClass(key);
+            if (
+              srcTense !== "other" &&
+              keyTense !== "other" &&
+              srcTense !== keyTense
+            )
+              continue;
+            const d = levenshtein(lower, key);
+            if (d <= bestDist) {
+              bestDist = d;
+              best = VARIANT_MAP[key];
+              if (d === 1) break;
+            }
+          }
+          return best;
+        }
+        return null;
+      }
+
+      function applyCase(src, dst, isFirst) {
+        if (isFirst) return dst.charAt(0).toUpperCase() + dst.slice(1);
+        if (
+          src[0] === src[0].toUpperCase() &&
+          src[0] !== src[0].toLowerCase()
+        ) {
+          return dst.charAt(0).toUpperCase() + dst.slice(1);
+        }
+        return dst;
+      }
+
+      function fixText(raw, tone) {
+        const input = raw.trim();
+        if (!input) return "";
+
+        const transliterated = transliterate(input);
+        const tokens =
+          transliterated.match(/[A-Za-z]+|\s+|[^A-Za-z\s]+/g) || [];
+        let isFirst = true;
+        let isQuestion = false;
+        let hasAndi = false;
+        let needsAndi = false;
+
+        const fixed = tokens.map((tok) => {
+          if (!/^[A-Za-z]+$/.test(tok)) return tok;
+
+          const lower = tok.toLowerCase();
+          if (lower === "andi") hasAndi = true;
+
+          const canon = lookupCanonical(lower);
+          let out = tok;
+
+          if (canon) {
+            if (tone === "respectful" && canon in RESPECTFUL) {
+              out = RESPECTFUL[canon];
+              if (out.endsWith("aru") || out.endsWith("ara")) needsAndi = true;
+            } else if (tone === "short" && canon in SHORT) {
+              out = SHORT[canon];
+            } else {
+              out = canon;
+              if (tone === "respectful" && canon === "ayyinda")
+                needsAndi = true;
+            }
+            if (QUESTION_WORDS.has(canon) || QUESTION_WORDS.has(out))
+              isQuestion = true;
+          } else if (QUESTION_WORDS.has(lower)) {
+            isQuestion = true;
+          }
+
+          out = applyCase(tok, out, isFirst);
+          isFirst = false;
+          return out;
+        });
+
+        let result = fixed.join("").trimEnd();
+
+        if (tone === "respectful" && needsAndi && !hasAndi) {
+          const punctMatch = result.match(/([?!.]+)$/);
+          if (punctMatch) {
+            result =
+              result.slice(0, -punctMatch[0].length) + " andi" + punctMatch[0];
+          } else {
+            result += " andi";
+          }
+        }
+
+        if (isQuestion && !/[?!.]$/.test(result)) {
+          result += "?";
+        }
+
+        return result;
+      }
+
+      // =========================================================================
+      // 3. UI BINDINGS
+      // =========================================================================
+      const inputEl = document.getElementById("inputText");
+      const outputEl = document.getElementById("outputText");
+      const fixBtn = document.getElementById("fixBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const micBtn = document.getElementById("micBtn");
+      const bgArch = document.getElementById("bgArch");
+
+      let tone = "casual";
+      let outputValue = "";
+      let copyTimer = null;
+      let burstTimer = null;
+      let recognition = null;
+
+      function triggerBurst() {
+        document.body.classList.add("fixing-burst");
+        clearTimeout(burstTimer);
+        burstTimer = setTimeout(() => {
+          document.body.classList.remove("fixing-burst");
+        }, 900);
+      }
+
+      // Subtle mouse-move parallax for the Kakatiya arch / muggu frame
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          if (!bgArch) return;
+          const x = (e.clientX / window.innerWidth - 0.5) * 14;
+          const y = (e.clientY / window.innerHeight - 0.5) * 14;
+          bgArch.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        },
+        { passive: true },
+      );
+
+      function runFix() {
+        const val = inputEl.value.trim();
+        if (!val) {
+          outputValue = "";
+          outputEl.textContent = "";
+          outputEl.classList.remove("fade-in", "text-[#f5f2eb]");
+          outputEl.classList.add("text-[#f5f2eb]/35");
+          copyBtn.disabled = true;
+          return;
+        }
+        triggerBurst();
+        outputValue = fixText(val, tone);
+        outputEl.classList.remove("fade-in");
+        void outputEl.offsetWidth; // trigger reflow for smooth fade-in
+        outputEl.textContent = outputValue;
+        outputEl.classList.remove("text-[#f5f2eb]/35");
+        outputEl.classList.add("text-[#f5f2eb]", "fade-in");
+        copyBtn.disabled = false;
+      }
+
+      fixBtn.addEventListener("click", runFix);
+
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          runFix();
+        }
+      });
+
+      document.querySelectorAll(".tone-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tone = btn.dataset.tone;
+          document
+            .querySelectorAll(".tone-btn")
+            .forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          if (inputEl.value.trim()) runFix();
+        });
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        if (!outputValue) return;
+        clearTimeout(copyTimer);
+        try {
+          await navigator.clipboard.writeText(outputValue);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = outputValue;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        copyBtn.textContent = "Copied";
+        copyTimer = setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+      });
+
+      micBtn.addEventListener("click", () => {
+        if (recognition) {
+          recognition.stop();
+          return;
+        }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+        try {
+          const rec = new SR();
+          recognition = rec;
+          rec.lang = "te-IN";
+          rec.continuous = false;
+          rec.interimResults = false;
+
+          rec.onresult = (e) => {
+            const text = Array.from(e.results, (r) => r[0].transcript)
+              .join(" ")
+              .trim();
+            if (text) {
+              inputEl.value = text;
+              runFix();
+            }
+          };
+
+          rec.onend = () => {
+            recognition = null;
+            micBtn.setAttribute("aria-pressed", "false");
+            micBtn.classList.remove("mic-active");
+          };
+
+          rec.onerror = () => {
+            recognition = null;
+            micBtn.setAttribute("aria-pressed", "false");
+            micBtn.classList.remove("mic-active");
+          };
+
+          rec.start();
+          micBtn.setAttribute("aria-pressed", "true");
+          micBtn.classList.add("mic-active");
+        } catch {
+          recognition = null;
+          micBtn.setAttribute("aria-pressed", "false");
+          micBtn.classList.remove("mic-active");
+        }
+      });
+    </script>
+  </body>
+</html>
